@@ -1,0 +1,35 @@
+# What PEA handles
+
+## Modeled
+
+| what | how |
+|---|---|
+| executables in general: PE (Windows `.exe`, `.dll`, `.sys`...), ELF (Linux, BSD), Mach-O | the model follows x86 and x86-64 instructions (prefixes, opcodes, ModRM, SIB, displacements, immediates) and turns CALL/JMP targets absolute (E8/E9) |
+| files packed by UPX with **NRV2B, NRV2D, NRV2E** (8, 16 and 32-bit bit buffers), built with UCL (Linux distributions, CI pipelines such as GoReleaser) | the stream is unpacked, modeled as code, and rebuilt byte for byte on extraction |
+| files packed by UPX with **LZMA** (official releases and UCL builds) | the same, with the LZMA SDK 4.43 encoder UPX uses |
+| UPX's x86 filters (CT/CTO) | the data are kept as UPX filtered them (already absolute targets); E8/E9 skips them |
+
+The stub, headers and everything else UPX wrote stay as they are and go
+through the model too.
+
+## As bytes
+
+| what | why |
+|---|---|
+| NRV streams of the **official UPX releases** (NRV 0.84, a closed library) | PEA cannot reproduce that compressor, and recording its choices costs more than it saves (doc/RESEARCH.md) |
+| UPX's zstd and other methods | not rebuilt yet |
+| installers' payloads (NSIS, Inno Setup, MSI cabinets), .NET resources, other packers | not unpacked; they go through the model as bytes |
+| code for other processors (ARM, MIPS, ...) | modeled with the generic contexts only |
+
+Anything else goes through the model as bytes; a file that would not get
+smaller is stored as it is.
+
+## Every case is checked
+
+A UPX stream is taken only if it decodes, the decoder uses exactly its
+bytes, and PEA's encoder gives back exactly those bytes at some UPX level;
+otherwise it stays as its bytes. `pea a` then decodes the whole `.pea`
+and compares it with the input before writing. The test sets: 66
+UPX-packed programs from outside (official UPX 3.91 to 5.3.1 builds,
+GoReleaser-built Linux programs, older Windows programs), executables and
+libraries from Windows and Linux, and PEA's own samples.

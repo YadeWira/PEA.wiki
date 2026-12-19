@@ -11,6 +11,8 @@
 | `pas/peacm.pas` | the context-mixing model and arithmetic coder; E8/E9 |
 | `pas/peax86.pas` | the x86 / x86-64 instruction follower for the model |
 | `pas/peainfo.pas`, `peainfopea.pas`, `peainfoexe.pas` | `pea info`: the tree, the `.pea` and the executables |
+| `pas/peaexe.pas`, `peapxl.pas` | `pea exe`: the `.pex` and its trailer; PXL1, the fast LZ it uses |
+| `pas/stub/`, `pas/peastub.inc` | the `.pex` loader (C, no libc) and its bytes, made by `scripts/mkstub.sh` |
 | `pas/peablake3.pas` | BLAKE3 |
 | `pas/peafs.pas` | durable writes, temporaries, `--clean-temps` |
 | `pas/peathread.pas`, `peapack.pas`, `peastage.pas` | threads, packing of the work, timing |

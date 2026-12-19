@@ -10,3 +10,6 @@ What CI checks on every platform: the build, the tests, `pea selftest`,
 and that each sample's `.pea` is the same bytes as on the others
 (`hash.txt`). The model uses integer arithmetic only, so a `.pea` made
 anywhere opens anywhere.
+
+`pea exe` packs on every platform, and every build writes the same
+`.pex`; a `.pex` itself runs on Linux x86-64 only (Linux 3.19 or later).

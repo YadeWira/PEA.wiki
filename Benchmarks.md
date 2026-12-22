@@ -6,7 +6,7 @@ Each tool on each file of a set, one at a time and one thread, every
 output extracted and compared with the input (no tool failed a round
 trip). The size is each set's whole output against its input; 7-Zip's
 and zpaq's include their archive headers. Machine: two Xeon E5-2697A v4,
-Debian 13. PEA 0.1.0, December 2026. The four sets ran at the same time, one
+Debian 13. PEA 0.2.0, December 2026. The four sets ran at the same time, one
 thread each.
 
 | tool | settings |
@@ -31,21 +31,10 @@ thread each.
 
 | set | zstd -19 | xz -9e | xz, x86 | 7-Zip | zpaq -m5 | PEA |
 |---|---|---|---|---|---|---|
-| Linux | 26.74% | 24.56% | 23.14% | 22.44% | 21.15% | **20.34%** |
-| Windows, code | 56.38% | 55.07% | 54.38% | 55.03% | **51.84%** | 51.89% |
-| Windows, all | 84.05% | 83.60% | 83.37% | 83.59% | **81.86%** | 82.14% |
-| UPX | 99.04% | 99.09% | 99.09% | 99.09% | 98.76% | **87.63%** |
-
-On the UPX set by kind of stream (PEA at 0b58f59, before the second
-mixer):
-
-| streams | files | PEA |
-|---|---|---|
-| NRV2E, UPX built from source (GoReleaser) | 12 | 78.7% |
-| LZMA, GoReleaser | 18 | 92.8% |
-| LZMA, official UPX | 11 | 91.6% |
-| NRV2E, official UPX (closed NRV: as bytes) | 15 | 98.2% |
-| NRV2B/2D, older Windows programs (closed NRV) | 10 | 98.2-99.9% |
+| Linux | 26.74% | 24.56% | 23.14% | 22.44% | 21.15% | **18.61%** |
+| Windows, code | 56.38% | 55.07% | 54.38% | 55.03% | 51.84% | **51.36%** |
+| Windows, all | 84.05% | 83.60% | 83.37% | 83.59% | **81.86%** | 81.95% |
+| UPX | 99.04% | 99.09% | 99.09% | 99.09% | 98.76% | **84.37%** |
 
 ## Speed
 
@@ -53,21 +42,21 @@ The Linux set, one thread, seconds for the whole set:
 
 | | zstd -19 | xz -9e | xz, x86 | 7-Zip | zpaq -m5 | PEA |
 |---|---|---|---|---|---|---|
-| compress | 26 | 29 | 30 | **20** | 208 | 240 |
-| decompress | **0.4** | 1.1 | 1.1 | 1.3 | 209 | 128 |
+| compress | 26 | 29 | 30 | **20** | 208 | 304 |
+| decompress | **0.4** | 1.1 | 1.1 | 1.3 | 209 | 154 |
 
 PEA's compress time includes decoding the whole result again to verify it
 (`--no-verify` skips that, and is about half). Decompression is about
-0.45 MB/s a thread; several files run at once with `-th`.
+0.1 to 0.4 MB/s a thread; several files run at once with `-th`.
 
 ## Why each number is what it is
 
-- **Programs**: the x86 model and E8/E9 give PEA 5 to 12% over xz's own
-  x86 filter; zpaq -m5's context mixing is level with it on Windows code
-  (0.05 points smaller in 0.1.0).
-- **Blocks**: since 0.1.0 a file whose data for the model is above 8 MiB
-  is coded in blocks of about 8 MiB, on several threads. Each block
-  starts its model afresh: 0.04 points on the Linux set, 0.08 on Windows
+- **Programs**: the x86 model, E8/E9 and (since 0.2.0) the filters on the
+  executable's tables give PEA 6 to 20% over xz's own x86 filter; its
+  context mixing is 1 to 12% smaller than zpaq -m5's.
+- **Blocks**: a file whose data for the model is above 8 MiB is coded in
+  blocks of about 8 MiB, on several threads. Each block starts its model
+  afresh; measured in 0.1.0: 0.04 points on the Linux set, 0.08 on Windows
   code, 0.3 on the UPX set (its files are larger), for 3 to 4.6 times the
   speed on a large file with 8 threads.
 - **UPX**: every other tool sees UPX's compressed streams and can do

@@ -2,7 +2,7 @@
 
 | OS | architectures | checked |
 |---|---|---|
-| Linux (glibc) | x86-64, x86, arm64 | CI on every push |
+| Linux (glibc) | x86-64, x86, arm64 | CI on every push; 0.3.0 also built and tested on a Debian 13 arm64 VM |
 | macOS | arm64 | CI on every push |
 | Windows | x64, x86 | CI on every push; each release checked on Windows 10 (x64, x86) and XP (x86) |
 

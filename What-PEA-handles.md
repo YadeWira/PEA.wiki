@@ -4,7 +4,7 @@
 
 | what | how |
 |---|---|
-| executables in general: PE (Windows `.exe`, `.dll`, `.sys`...), ELF (Linux, BSD), Mach-O | the model follows x86 and x86-64 instructions (prefixes, opcodes, ModRM, SIB, displacements, immediates) and turns CALL/JMP targets absolute (E8/E9) |
+| executables in general: PE (Windows `.exe`, `.dll`, `.sys`...), ELF (Linux, BSD), Mach-O | x86 and x86-64: the model follows the instructions (prefixes, opcodes, ModRM, SIB, displacements, immediates) and CALL/JMP targets become absolute (E8/E9). ARM64 (since 0.3.0): BL targets and ADRP pages become absolute, instructions are written opcode first, and the model has its own contexts |
 | files packed by UPX with **NRV2B, NRV2D, NRV2E** (8, 16 and 32-bit bit buffers), built with UCL (Linux distributions, CI pipelines such as GoReleaser) | the stream is unpacked, modeled as code, and rebuilt byte for byte on extraction |
 | files packed by UPX with **LZMA** (official releases and UCL builds) | the same, with the LZMA SDK 4.43 encoder UPX uses |
 | UPX's x86 filters (CT/CTO) | the data are kept as UPX filtered them (already absolute targets); E8/E9 skips them |
@@ -19,7 +19,7 @@ through the model too.
 | NRV streams of the **official UPX releases** (NRV 0.84, a closed library) | PEA cannot reproduce that compressor, and recording its choices costs more than it saves (doc/RESEARCH.md) |
 | UPX's zstd and other methods | not rebuilt yet |
 | installers' payloads (NSIS, Inno Setup, MSI cabinets), .NET resources, other packers | not unpacked; they go through the model as bytes |
-| code for other processors (ARM, MIPS, ...) | modeled with the generic contexts only |
+| code for other processors (32-bit ARM, MIPS, ...), ARM64 packed by UPX, universal Mach-O with an x86 slice beside the ARM64 one | the generic and x86 contexts; a universal file still gets the ARM64 code filter |
 
 Anything else goes through the model as bytes; a file that would not get
 smaller is stored as it is.

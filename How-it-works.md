@@ -12,6 +12,8 @@
    E8/E9 turns x86 CALL and JMP targets absolute,
    then a context-mixing model codes the bytes bit by bit; it follows the
    x86 instructions to know which part of an instruction each byte is.
+   ARM64 code has its own transform (opcode first, absolute BL and ADRP)
+   and contexts, in place of E8/E9 and the x86 ones.
 5. **Verify**: decode the result in memory and compare it with the input.
    Only then is the `.pea` written (a temporary, flushed, then renamed).
    A file that would not get smaller is stored as it is.

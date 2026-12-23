@@ -6,7 +6,8 @@ Each tool on each file of a set, one at a time and one thread, every
 output extracted and compared with the input (no tool failed a round
 trip). The size is each set's whole output against its input; 7-Zip's
 and zpaq's include their archive headers. Machine: two Xeon E5-2697A v4,
-Debian 13. PEA 0.2.0, December 2026. The four sets ran at the same time, one
+Debian 13. PEA 0.2.0, December 2026 (PEA 0.3.0 for the ARM64 set; for x86 it
+writes the same bytes as 0.2.0). The sets ran at the same time, one
 thread each.
 
 | tool | settings |
@@ -14,6 +15,7 @@ thread each.
 | zstd 1.5 | `-19 --long=27 -T1` |
 | xz 5.8 | `-9e -T1` |
 | xz, x86 filter | `--x86 --lzma2=preset=9e -T1` |
+| xz, ARM64 filter | `--arm64 --lzma2=preset=9e -T1` |
 | 7-Zip 25.01 | `a -mx9 -mmt1` (LZMA2, with BCJ2 on executables) |
 | zpaq 7.15 | `a -m5 -t1` |
 | PEA | `a -th 1` |
@@ -23,6 +25,7 @@ thread each.
 | set | what | files | size |
 |---|---|---|---|
 | Linux | ELF programs and libraries of a Debian system, x86-64 | 40 | 59.2 MB |
+| Linux ARM64 | ELF programs and libraries of a Debian 13 arm64 system | 40 | 22.5 MB |
 | Windows, code | PE programs and libraries from the corpus, 1 KB to 14.5 MB, without the ones whose bytes are mostly compressed already (zstd -3 saves under 10%) | 76 | 97.5 MB |
 | Windows, all | the code set plus 20 large ones: installers (Wise, Setup Factory and others) and programs with compressed data inside | 96 | 305.1 MB |
 | UPX | UPX-packed programs from outside: official UPX 3.91 to 5.3.1 releases, Linux programs built by GoReleaser, older Windows programs; NRV2B/2D/2E and LZMA | 66 | 230.9 MB |
@@ -32,9 +35,13 @@ thread each.
 | set | zstd -19 | xz -9e | xz, x86 | 7-Zip | zpaq -m5 | PEA |
 |---|---|---|---|---|---|---|
 | Linux | 26.74% | 24.56% | 23.14% | 22.44% | 21.15% | **18.61%** |
+| Linux ARM64 | 26.09% | 22.46% | 20.83% (ARM64 filter) | 21.16% | 20.21% | **17.25%** |
 | Windows, code | 56.38% | 55.07% | 54.38% | 55.03% | 51.84% | **51.36%** |
 | Windows, all | 84.05% | 83.60% | 83.37% | 83.59% | **81.86%** | 81.95% |
 | UPX | 99.04% | 99.09% | 99.09% | 99.09% | 98.76% | **84.37%** |
+
+On six ARM64 programs for Windows and macOS (ripgrep, fd and PEA's own
+build): xz with its ARM64 filter 4,580,808 bytes, PEA 3,922,924.
 
 ## Speed
 

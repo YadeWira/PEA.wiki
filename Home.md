@@ -3,7 +3,9 @@
 **packEXE Algorithm**: lossless recompression of executables (PE, ELF,
 Mach-O), UPX-packed or not. `pea a app.exe` gives `app.exe.pea`; `pea x`
 gives back the very same bytes, checked against a BLAKE3 hash before
-anything is written.
+anything is written. Of the original, what is left: Linux programs 18.61%,
+Linux ARM64 17.25%, Windows code 51.36%, UPX-packed programs 84.37%
+([[Benchmarks]]).
 
 - [[Installing]] and [[Using pea|Using-pea]]
 - [[What PEA handles|What-PEA-handles]]: executables, UPX's NRV and LZMA streams
@@ -15,11 +17,11 @@ anything is written.
 
 ## Two modes
 
-1. **`.pea` files** (today): the best ratio, for storing and sending
+1. **`.pea` files** (`pea a`): the best ratio, for storing and sending
    executables.
-2. **Packed executables** (planned): like UPX, the result still runs; it
-   should start faster than UPX's and `pea` gives back the very original
-   bytes.
+2. **Packed executables** (`pea exe`, Linux x86-64): like UPX, the result
+   still runs; it starts faster than UPX's and `pea x` gives back the very
+   original bytes.
 
 ## The family
 

@@ -12,13 +12,13 @@ that file; inside the `.pea` it holds UPX's streams unpacked so that they
 compress better.
 
 **Can the `.pea` run?**
-No: a `.pea` is for storing and sending. A second mode that packs an
-executable that still runs (like UPX, faster to start and exact to undo)
-is planned.
+No: a `.pea` is for storing and sending. `pea exe` packs a Linux x86-64
+program into a `.pex` that still runs, and `pea x` restores it exactly.
 
 **Can I open a `.pea` made on another computer?**
-Yes. The `.pea` is the same bytes on Linux, macOS and Windows, 32 or 64
-bits, with any number of threads; CI compares them on six platforms.
+Yes. The `.pea` is the same bytes on Linux and Windows, 32 or 64 bits,
+with any number of threads; CI compares them on five platforms. macOS
+should write the same, but its support is theoretical ([[Platforms]]).
 
 **What if a file is not an executable?**
 It still goes through the model. A file that would not get smaller is

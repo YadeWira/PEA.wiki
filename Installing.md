@@ -8,7 +8,7 @@ platform, the `pea` command and `libpea` (the C library and 7-Zip plugin):
 | Linux x86-64 | `pea-VERSION-linux-x86_64.tar.gz` | `pea-VERSION-lib-linux-x86_64.tar.gz` | glibc 2.34 or later |
 | Linux x86 (32-bit) | `pea-VERSION-linux-x86.tar.gz` | `pea-VERSION-lib-linux-x86.tar.gz` | glibc 2.34 or later |
 | Linux arm64 | `pea-VERSION-linux-arm64.tar.gz` | `pea-VERSION-lib-linux-arm64.tar.gz` | glibc 2.34 or later |
-| macOS (Apple silicon) | `pea-VERSION-macos-arm64.tar.gz` | `pea-VERSION-lib-macos-arm64.tar.gz` | not signed: see below |
+| macOS (Apple silicon) | `pea-VERSION-macos-arm64.tar.gz` | `pea-VERSION-lib-macos-arm64.tar.gz` | theoretical support, not tested on a Mac; not in every release; not signed: see below |
 | Windows x64 | `pea-VERSION-windows-x64.zip` | `pea-VERSION-lib-windows-x64.zip` | checked on Windows 10 |
 | Windows x86 | `pea-VERSION-windows-x86.zip` | `pea-VERSION-lib-windows-x86.zip` | checked on Windows 10 and XP |
 
@@ -26,6 +26,9 @@ sha256sum -c --ignore-missing SHA256SUMS
 ```
 
 ## macOS
+
+Support is theoretical ([[Platforms]]): run `pea selftest` before relying on
+it. A release may have no macOS files; if so, [[build it|Building]].
 
 The binaries are not signed. After unpacking, take the quarantine off:
 

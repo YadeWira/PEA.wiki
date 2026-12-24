@@ -6,9 +6,8 @@ Each tool on each file of a set, one at a time and one thread, every
 output extracted and compared with the input (no tool failed a round
 trip). The size is each set's whole output against its input; 7-Zip's
 and zpaq's include their archive headers. Machine: two Xeon E5-2697A v4,
-Debian 13. PEA 0.2.0, December 2026 (PEA 0.3.0 for the ARM64 set; for x86 it
-writes the same bytes as 0.2.0). The sets ran at the same time, one
-thread each.
+Debian 13. PEA 0.4.0, December 2026; the speeds are 0.2.0's. The sets ran at the
+same time, one thread a file.
 
 | tool | settings |
 |---|---|
@@ -35,9 +34,9 @@ thread each.
 | set | zstd -19 | xz -9e | xz, x86 | 7-Zip | zpaq -m5 | PEA |
 |---|---|---|---|---|---|---|
 | Linux | 26.74% | 24.56% | 23.14% | 22.44% | 21.15% | **18.61%** |
-| Linux ARM64 | 26.09% | 22.46% | 20.83% (ARM64 filter) | 21.16% | 20.21% | **17.25%** |
-| Windows, code | 56.38% | 55.07% | 54.38% | 55.03% | 51.84% | **51.36%** |
-| Windows, all | 84.05% | 83.60% | 83.37% | 83.59% | **81.86%** | 81.95% |
+| Linux ARM64 | 26.09% | 22.46% | 20.83% (ARM64 filter) | 21.16% | 20.21% | **17.26%** |
+| Windows, code | 56.38% | 55.07% | 54.38% | 55.03% | 51.84% | **43.96%** |
+| Windows, all | 84.05% | 83.60% | 83.37% | 83.59% | 81.86% | **72.48%** |
 | UPX | 99.04% | 99.09% | 99.09% | 99.09% | 98.76% | **84.37%** |
 
 On six ARM64 programs for Windows and macOS (ripgrep, fd and PEA's own
@@ -51,6 +50,10 @@ The Linux set, one thread, seconds for the whole set:
 |---|---|---|---|---|---|---|
 | compress | 26 | 29 | 30 | **20** | 208 | 304 |
 | decompress | **0.4** | 1.1 | 1.1 | 1.3 | 209 | 154 |
+
+These times are PEA 0.2.0's. A file with deflate in it (since 0.4.0) takes
+longer, both ways: what is modeled is its contents, larger than the file
+may be.
 
 PEA's compress time includes decoding the whole result again to verify it
 (`--no-verify` skips that, and is about half). Decompression is about
@@ -70,9 +73,12 @@ PEA's compress time includes decoding the whole result again to verify it
   nothing with them; PEA unpacks the ones it can rebuild exactly. The
   NRV streams of official UPX releases come from a closed compressor
   PEA cannot reproduce, so those files gain about 2%.
-- **Installers**: most of their bytes are LZMA or deflate already. PEA
-  keeps blocks that look random out of the model, but its model is not
-  better than zpaq's on what is left.
+- **Installers**: 46% of the bytes of the set with installers are deflate,
+  Installer VISE's byte-swapped archives included. PEA unpacks them and
+  writes them again bit for bit: 81.95% in 0.3.0, 72.48% in 0.4.0. Some of
+  the "code" set's programs hold deflate as well (51.36% to 43.96%).
+  These are installers of the 1990s and 2000s; those of today mostly use
+  LZMA, which PEA does not unpack yet.
 
 ## The runnable mode against UPX
 

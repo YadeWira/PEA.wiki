@@ -8,6 +8,9 @@
 | `pas/peaupx.pas` | finding UPX's PackHeaders and streams, and rebuilding them |
 | `pas/peanrv.pas` | NRV2B/2D/2E: UCL 1.03's compressors and decoders, byte for byte |
 | `pas/pealzma.pas` | the LZMA SDK 4.43 encoder and decoder, byte for byte |
+| `pas/peadeflscan.c`, `peadefl.pas` | finding deflate streams; their recipes, over PPA's engine |
+| `pas/peaswap.pas` | regions of swapped bytes (Installer VISE) |
+| `vendor/ppa/` | PPA's deflate engine, a copy (`VENDOR.md`) |
 | `pas/peacm.pas` | the context-mixing model and arithmetic coder; E8/E9 |
 | `pas/peax86.pas` | the x86 / x86-64 instruction follower for the model |
 | `pas/peainfo.pas`, `peainfopea.pas`, `peainfoexe.pas` | `pea info`: the tree, the `.pea` and the executables |
